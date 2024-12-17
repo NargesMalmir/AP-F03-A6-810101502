@@ -1,0 +1,170 @@
+#include <System_Interface.hpp>
+
+System_Interface::~System_Interface()
+{
+    delete system;
+}
+System_Interface::System_Interface()
+{
+    system = new System();
+}
+
+void System_Interface::run()
+{
+    string input_line;
+    while(getline(cin, input_line))
+    {
+        try
+        {
+            command_line.clear();
+            command_line.str(input_line);
+            handle_command();
+        }
+        catch (const Bad_request& e )
+        {
+            cout << e.what() << endl;
+        }
+        catch (const NOT_Found& e)
+        {
+            cout << e.what() << endl;
+        }
+        catch (const Permission_denied& e)
+        {
+            cout << e.what() << endl;
+        }
+
+    }
+}
+
+void System_Interface:: handle_command()
+{
+    string request;
+    string command;
+    command_line >> request;
+    command_line >> command;
+
+    if (request == REQ_POST)
+    {
+        auto iterator = POST_commands.find(command);
+        if(iterator == POST_commands.end())
+            throw NOT_Found();
+        (this->*(iterator->second))();
+    }
+    else
+        throw Bad_request();
+}
+
+void System_Interface::print_successful_message()
+{
+    cout << M_SUCCESSFUL_COMMAND;
+}
+
+bool System_Interface:: cmnd_dlmtr_check()
+{
+    string dlmtr;
+    command_line >> dlmtr;
+    if (dlmtr == "")
+        return false;
+    if (dlmtr != COMMAND_DELIMITER)
+        throw Bad_request();
+    return true;
+}
+bool System_Interface :: cmnd_end_check()
+{
+    string end_input;
+
+    command_line >> end_input;
+    if(end_input.empty())
+        return true;
+    return false;
+}
+
+bool System_Interface :: check_reapeted_input (const vector<string>& inputs_type)
+{
+    int size_vec = inputs_type.size();
+    for(int i =0; i < size_vec -1; i++)
+    {
+        for(int j = i+1; j<size_vec; j++)
+        {
+            if (inputs_type[i] == inputs_type[j])
+            return false;
+        }
+    }
+    return true;
+}
+
+ bool System_Interface :: has_empty_field(const vector<string>& inputs, const vector<string>& needed_inputs)
+{
+    unordered_set<string> input_set(inputs.begin(), inputs.end());
+    for( string s : needed_inputs)
+    {
+        if(input_set.find(s)== input_set.end())
+        return true;
+    }
+    return false;
+}
+void System_Interface::signup()
+{
+    string input_type;
+    string username;
+    string password;
+    if(!cmnd_dlmtr_check())
+        throw Bad_request();
+    vector<string> inputs_type;
+
+    for(int i=0; i<2; i++)
+    {
+        command_line >> input_type;
+        inputs_type.push_back(input_type);
+        if(input_type == USERNAME)
+            command_line >> username;
+        else if (input_type == PASSWORD)
+            command_line >> password;
+        else 
+            throw Bad_request();
+    }
+    if(!cmnd_end_check())
+        throw Bad_request();
+    if(!check_reapeted_input(inputs_type))
+        throw Bad_request();
+    if(has_empty_field(inputs_type,login_field))
+        throw Bad_request();
+    system ->signup(username, password);
+    print_successful_message();
+}
+void System_Interface::login()
+{
+    string input;
+    string username;
+    string password;
+    vector<string> inputs_type;
+    
+    if(!cmnd_dlmtr_check())
+        throw Bad_request();
+    for (int i = 0; i<2; i++)
+    {
+        command_line >> input;
+        inputs_type.push_back(input);
+        if(input == USERNAME)
+            command_line >> username;
+        else if (input == PASSWORD)
+            command_line >> password;
+        else    
+            throw Bad_request();
+    }
+    if(!cmnd_end_check())
+        throw Bad_request();
+    if (!check_reapeted_input(inputs_type))
+        throw Bad_request();
+    if (has_empty_field(inputs_type,login_field))
+        throw Bad_request();
+    system -> login (username, password);
+    print_successful_message();
+}
+void System_Interface :: logout()
+{   
+     if(!cmnd_dlmtr_check())
+        throw Bad_request();
+    system->logout();
+    print_successful_message();
+}

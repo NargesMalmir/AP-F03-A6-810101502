@@ -1,5 +1,9 @@
 #include<iostream>
+#include"System_Interface.hpp"
 using namespace std;
+
 int main(){
-    cout << "hey"<<endl;
+    System_Interface interface;
+    interface.run();
+    return 0;
 }
