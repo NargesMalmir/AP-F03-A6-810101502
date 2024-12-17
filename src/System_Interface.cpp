@@ -69,7 +69,7 @@ bool System_Interface:: cmnd_dlmtr_check()
         throw Bad_request();
     return true;
 }
-bool System_Interface :: cmnd_end_check()
+bool System_Interface::cmnd_end_check()
 {
     string end_input;
 
@@ -117,9 +117,9 @@ void System_Interface::signup()
         command_line >> input_type;
         inputs_type.push_back(input_type);
         if(input_type == USERNAME)
-            command_line >> username;
+            username = get_input_value();
         else if (input_type == PASSWORD)
-            command_line >> password;
+           password = get_input_value();
         else 
             throw Bad_request();
     }
@@ -138,7 +138,6 @@ void System_Interface::login()
     string username;
     string password;
     vector<string> inputs_type;
-    
     if(!cmnd_dlmtr_check())
         throw Bad_request();
     for (int i = 0; i<2; i++)
@@ -146,9 +145,13 @@ void System_Interface::login()
         command_line >> input;
         inputs_type.push_back(input);
         if(input == USERNAME)
-            command_line >> username;
+        {
+           username = get_input_value();
+        }
         else if (input == PASSWORD)
-            command_line >> password;
+        {
+           password = get_input_value();
+        }
         else    
             throw Bad_request();
     }
@@ -160,6 +163,16 @@ void System_Interface::login()
         throw Bad_request();
     system -> login (username, password);
     print_successful_message();
+}
+string System_Interface::get_input_value()
+{
+    char quote_char;
+    string temp_input;
+    command_line >> quote_char;
+    if(quote_char != QUOTE_CHAR)
+    throw Bad_request();
+    getline(command_line,temp_input,QUOTE_CHAR);
+    return temp_input;
 }
 void System_Interface :: logout()
 {   

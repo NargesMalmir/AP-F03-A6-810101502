@@ -1,4 +1,5 @@
 #include "System.hpp"
+#include <iostream>
 
 System::~System()
 {
@@ -37,7 +38,9 @@ User* System::find_user(const string& username)
 }
 
 void System::signup(const string& username, const string& password)
-{
+{   
+    if (logged_in_user != nullptr)
+        throw  Permission_denied();
     if(taken_username(username))
         throw Bad_request();
     User* new_user = new User(username, password);
@@ -46,12 +49,15 @@ void System::signup(const string& username, const string& password)
 }
 
 void System:: login (const string& username, const string& password)
-{
+{   
+    if (logged_in_user != nullptr)
+        throw  Permission_denied();
     User* login_user = find_user(username);
+     
     if(login_user == nullptr)
-        throw Bad_request();
+        throw NOT_Found();
     if(!login_user ->check_password(password))
-        throw Bad_request();
+        throw Permission_denied();
     logged_in_user = login_user;
 }
 void System::logout()

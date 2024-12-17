@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <vector>
 #include <unordered_set>
+#include <sstream>
 
 using namespace std;
 
@@ -13,6 +14,8 @@ const string REQ_GET = "GET";
 const string REQ_POST = "POST";
 const string REQ_DELETE = "DELETE";
 const string COMMAND_DELIMITER = "?";
+const char QUOTE_CHAR = '"';
+
 
 const string SIGNUP = "signup";
 const string LOGIN = "login";
@@ -37,6 +40,7 @@ stringstream command_line;
     bool check_reapeted_input(const vector<string>& inputs_type);
     void print_successful_message();
     bool has_empty_field(const vector<string>& inputs, const vector<string>& needed_inputs);
+    string get_input_value();
     void logout();
 
     const vector<string> signup_field = {USERNAME, PASSWORD};
