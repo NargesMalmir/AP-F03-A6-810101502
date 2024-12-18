@@ -4,9 +4,9 @@ System_Interface::~System_Interface()
 {
     delete system;
 }
-System_Interface::System_Interface()
+System_Interface::System_Interface(const string& restaurant_list)
 {
-    system = new System();
+    system = new System(restaurant_list);
 }
 
 void System_Interface::run()

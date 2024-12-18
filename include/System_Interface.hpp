@@ -27,11 +27,11 @@ class System_Interface
 {
 public:
     ~System_Interface();
-    System_Interface();
+    System_Interface(const string& restaurant_list);
     void run();
 private:
     System* system;
-stringstream command_line;
+    stringstream command_line;
     void handle_command();
     bool cmnd_dlmtr_check();
     bool cmnd_end_check();

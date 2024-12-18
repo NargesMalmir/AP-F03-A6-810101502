@@ -6,12 +6,32 @@ System::~System()
     for (User* u : users)
     delete u;
     users.clear();
+    for (Restaurant* r : restaurants)
+    delete r;
+    restaurants.clear();
 
 }
-System::System()
+System::System(const string& restaurant_list)
 {
     num_of_users = 0;
     logged_in_user = nullptr;
+    num_of_restaurants = 0;
+    read_restaurant_list(restaurant_list);
+}
+void System::read_restaurant_list(const string& restaurant_list)
+{
+    string line;
+    fstream fin;
+    fin.open(restaurant_list, ios::in);
+    Restaurant* new_restaurant;
+    getline(fin,line);
+    vector<string> header = split (line, CSV_DELIMITER);
+    while(getline(fin,line))
+    {
+        num_of_restaurants++;
+        new_restaurant = new Restaurant(split(line, CSV_DELIMITER), header);
+        restaurants.push_back(new_restaurant);
+    }
 }
 vector <string> System:: split(const string& line , char delimiter)
 {
@@ -60,6 +80,8 @@ void System:: login (const string& username, const string& password)
         throw Permission_denied();
     logged_in_user = login_user;
 }
+
+
 void System::logout()
 {
     if(logged_in_user == nullptr)
