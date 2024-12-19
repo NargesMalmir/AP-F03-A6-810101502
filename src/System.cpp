@@ -88,3 +88,17 @@ void System::logout()
         throw Permission_denied();
     logged_in_user = nullptr;
 }
+
+void System::get_restaurants()
+{
+    if(logged_in_user == nullptr)
+    throw Permission_denied();
+    bool has_restaurant = false;
+    for(Restaurant* restaurant: restaurants)
+    {
+        has_restaurant = true;
+        restaurant -> print_info();
+    }
+    if(!has_restaurant)
+        cout << M_EMPTY_LIST;
+}

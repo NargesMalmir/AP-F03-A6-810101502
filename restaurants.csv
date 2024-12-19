@@ -1,2 +1,2 @@
-name,opening_time,closing_time,number_of_tables
-sib,9,23,45
+name,district,foods,opening_time,closing_time,number_of_tables
+sib,enghelab,pitza:250;berger:500,9,23,45

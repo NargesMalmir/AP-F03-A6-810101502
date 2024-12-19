@@ -50,6 +50,13 @@ void System_Interface:: handle_command()
             throw NOT_Found();
         (this->*(iterator->second))();
     }
+    else if (request == REQ_GET)
+    {
+        auto iterator = GET_commands.find(command);
+        if(iterator == GET_commands.end())
+            throw NOT_Found();
+        (this->*(iterator->second))();
+    }
     else
         throw Bad_request();
 }
@@ -174,10 +181,20 @@ string System_Interface::get_input_value()
     getline(command_line,temp_input,QUOTE_CHAR);
     return temp_input;
 }
+
 void System_Interface :: logout()
 {   
      if(!cmnd_dlmtr_check())
         throw Bad_request();
     system->logout();
     print_successful_message();
+}
+
+void System_Interface::get_restaurant()
+{
+   
+    if (!cmnd_dlmtr_check())
+        throw Bad_request();
+    system -> get_restaurants();
+    
 }

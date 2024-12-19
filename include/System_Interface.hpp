@@ -22,6 +22,7 @@ const string LOGIN = "login";
 const string LOGOUT = "logout";
 const string USERNAME = "username";
 const string PASSWORD = "password";
+const string RESTAURANTS = "restaurants";
 
 class System_Interface
 {
@@ -41,6 +42,7 @@ private:
     void print_successful_message();
     bool has_empty_field(const vector<string>& inputs, const vector<string>& needed_inputs);
     string get_input_value();
+    void get_restaurant();
     void logout();
 
     const vector<string> signup_field = {USERNAME, PASSWORD};
@@ -53,6 +55,11 @@ private:
         {SIGNUP, &System_Interface::signup},
         {LOGIN, &System_Interface::login},
         {LOGOUT, &System_Interface::logout}
+    };
+    const unordered_map<string, call_func_ptr> GET_commands =
+    {
+        {RESTAURANTS, &System_Interface::get_restaurant}
+        
     };
 
 
