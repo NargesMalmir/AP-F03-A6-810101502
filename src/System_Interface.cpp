@@ -4,9 +4,9 @@ System_Interface::~System_Interface()
 {
     delete system;
 }
-System_Interface::System_Interface(const string& restaurant_list)
+System_Interface::System_Interface(const string& restaurant_list, const string& district_list)
 {
-    system = new System(restaurant_list);
+    system = new System(restaurant_list, district_list);
 }
 
 void System_Interface::run()
@@ -197,4 +197,10 @@ void System_Interface::get_restaurant()
         throw Bad_request();
     system -> get_restaurants();
     
+}
+void System_Interface:: get_district()
+{
+        if (!cmnd_dlmtr_check())
+            throw Bad_request();
+        system -> get_districts();
 }

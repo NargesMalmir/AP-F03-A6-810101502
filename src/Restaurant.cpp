@@ -39,5 +39,18 @@ int Restaurant::find_index_int_guide(const vector<string>& header, string col_na
 
 void Restaurant::print_info()
 {
-    cout << name << endl;
+    cout << "Restaurant: " << name << endl;
+    cout << "District: " << district << endl;
+   
+    
+    
+    bool first_item = true;
+    for (const auto& item : foods) {
+        if (!first_item) {
+            cout << ", ";
+        }
+        cout << item.first << "(" << fixed  << item.second << ")";
+        first_item = false;
+    }
+    cout << endl;
 }

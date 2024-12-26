@@ -1,5 +1,5 @@
 #ifndef _RESTAURANT_HPP_
-#define _RESTAURANT_H
+#define _RESTAURANT_HPP_
 
 #include <iostream>
 #include <string>

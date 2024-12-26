@@ -9,14 +9,19 @@ System::~System()
     for (Restaurant* r : restaurants)
     delete r;
     restaurants.clear();
+    for (District* d : districts)
+    delete d;
+    districts.clear();
 
 }
-System::System(const string& restaurant_list)
+System::System(const string& restaurant_list, const string& district_list)
 {
     num_of_users = 0;
     logged_in_user = nullptr;
     num_of_restaurants = 0;
     read_restaurant_list(restaurant_list);
+    num_of_districts = 0;
+    read_district_list(district_list);
 }
 void System::read_restaurant_list(const string& restaurant_list)
 {
@@ -31,6 +36,30 @@ void System::read_restaurant_list(const string& restaurant_list)
         num_of_restaurants++;
         new_restaurant = new Restaurant(split(line, CSV_DELIMITER), header);
         restaurants.push_back(new_restaurant);
+    }
+}
+void System::read_district_list(const string& district_list)
+{
+    string line;
+    fstream fin;
+    fin.open(district_list, ios::in);
+    if(!fin.is_open())
+    {
+       cout<<"could not open file"<<endl;
+    }
+    if(!getline(fin,line))
+    {
+        fin.close();
+        cout<<"empty ditrict list"<<endl;
+    }
+    District* new_district;
+    getline(fin,line);
+    vector<string> header = split (line, CSV_DELIMITER_D);
+    while(getline(fin,line))
+    {
+        num_of_districts++;
+        new_district = new District(split(line, CSV_DELIMITER_D), header);
+        districts.push_back(new_district);
     }
 }
 vector <string> System:: split(const string& line , char delimiter)
@@ -100,5 +129,18 @@ void System::get_restaurants()
         restaurant -> print_info();
     }
     if(!has_restaurant)
+        cout << M_EMPTY_LIST;
+}
+void System::get_districts()
+{
+    if(logged_in_user == nullptr)
+    throw Permission_denied();
+    bool has_district = false;
+    for(District* district: districts)
+    {
+        has_district = true;
+        district -> print_info();
+    }
+    if(!has_district)
         cout << M_EMPTY_LIST;
 }

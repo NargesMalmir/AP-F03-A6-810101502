@@ -4,6 +4,7 @@
 #include "Exceptions.hpp"
 #include "User.hpp"
 #include "Restaurant.hpp"
+#include "District.hpp"
 #include <vector>
 #include <fstream>
 #include <sstream>
@@ -15,23 +16,27 @@ class System
 {
     public:
     ~System();
-    System(const string& restaurant_list);
+    System(const string& restaurant_list, const string& district_list);
 
     void signup(const string& username, const string&password);
     void login(const string& username, const string& password);
     void logout();
     void get_restaurants();
+    void get_districts();
 
     private:
     int num_of_users;
     int num_of_restaurants;
+    int num_of_districts;
     vector<User*> users;
     vector<Restaurant*> restaurants;
+    vector<District*> districts;
     User* logged_in_user;
     vector<string> split(const string&line , char delimiter);
     bool taken_username(const string& username);
     User* find_user(const string& username);
     void read_restaurant_list(const string& restaurant_list);
+    void read_district_list(const string& districts_list);
   
 
 };

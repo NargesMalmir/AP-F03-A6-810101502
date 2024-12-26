@@ -23,12 +23,14 @@ const string LOGOUT = "logout";
 const string USERNAME = "username";
 const string PASSWORD = "password";
 const string RESTAURANTS = "restaurants";
+const string DISTRICTS = "districts";
+
 
 class System_Interface
 {
 public:
     ~System_Interface();
-    System_Interface(const string& restaurant_list);
+    System_Interface(const string& restaurant_list, const string& district_list);
     void run();
 private:
     System* system;
@@ -43,6 +45,7 @@ private:
     bool has_empty_field(const vector<string>& inputs, const vector<string>& needed_inputs);
     string get_input_value();
     void get_restaurant();
+    void get_district();
     void logout();
 
     const vector<string> signup_field = {USERNAME, PASSWORD};
@@ -58,7 +61,8 @@ private:
     };
     const unordered_map<string, call_func_ptr> GET_commands =
     {
-        {RESTAURANTS, &System_Interface::get_restaurant}
+        {RESTAURANTS, &System_Interface::get_restaurant},
+        {DISTRICTS, &System_Interface::get_district}
         
     };
 
