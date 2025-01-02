@@ -24,6 +24,8 @@ const string USERNAME = "username";
 const string PASSWORD = "password";
 const string RESTAURANTS = "restaurants";
 const string DISTRICTS = "districts";
+const string INCREASE_BUDGET = "increase_budget";
+const string AMOUNT = "amount";
 
 
 class System_Interface
@@ -47,6 +49,8 @@ private:
     void get_restaurant();
     void get_district();
     void logout();
+    double set_amount();
+    void wallet();
 
     const vector<string> signup_field = {USERNAME, PASSWORD};
     const vector<string> login_field = {USERNAME, PASSWORD};
@@ -57,7 +61,8 @@ private:
     {
         {SIGNUP, &System_Interface::signup},
         {LOGIN, &System_Interface::login},
-        {LOGOUT, &System_Interface::logout}
+        {LOGOUT, &System_Interface::logout},
+        {INCREASE_BUDGET, &System_Interface::wallet}
     };
     const unordered_map<string, call_func_ptr> GET_commands =
     {

@@ -118,6 +118,13 @@ void System::logout()
     logged_in_user = nullptr;
 }
 
+void System::wallet(double amount)
+{
+    if(logged_in_user == nullptr)
+        throw Permission_denied();
+    logged_in_user -> charge_wallet(amount);
+}
+
 void System::get_restaurants()
 {
     if(logged_in_user == nullptr)

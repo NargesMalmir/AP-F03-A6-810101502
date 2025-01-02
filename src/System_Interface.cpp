@@ -189,6 +189,24 @@ void System_Interface :: logout()
     system->logout();
     print_successful_message();
 }
+double System_Interface::set_amount()
+{
+    string string_input;
+    command_line >> string_input;
+    int string_size = string_input.size();
+    int num_of_point = 0;
+    for (int i = 0; i < string_size; i++)
+    {
+        if (string_input[i] > '9' && string_input[i] < '0' && string_input[i] != '.')
+            throw NOT_Found();
+        if (string_input [i] == '.')
+            num_of_point++;
+    }
+    if (num_of_point > 1)
+        throw Bad_request();
+    double input = stod (string_input);
+    return input;
+}
 
 void System_Interface::get_restaurant()
 {
@@ -203,4 +221,24 @@ void System_Interface:: get_district()
         if (!cmnd_dlmtr_check())
             throw Bad_request();
         system -> get_districts();
+}
+
+void System_Interface :: wallet()
+{
+    if(!cmnd_dlmtr_check())
+        throw Bad_request();
+    string input;
+    command_line >> input;
+    if(input != AMOUNT)
+        throw Bad_request();
+
+    double amount = set_amount();
+    if(amount <= 0)
+        throw Bad_request();
+
+    if(!cmnd_end_check())
+        throw Bad_request();
+
+    system -> wallet(amount);
+    print_successful_message();
 }

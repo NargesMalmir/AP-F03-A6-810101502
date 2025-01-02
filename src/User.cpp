@@ -18,3 +18,22 @@ bool User::check_password(const string& password_)
         return true;
     return false;
 }
+
+void User::charge_wallet(double amount)
+{
+    wallet += amount;
+}
+bool User::has_money (double amount)
+{
+    if(wallet >= amount)
+        return true;
+    return false;
+}
+
+void User::pay (double amount)
+{
+    if(has_money(amount))
+        wallet = wallet - amount;
+    else
+        throw Bad_request();
+}

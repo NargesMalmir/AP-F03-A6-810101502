@@ -12,10 +12,14 @@ class User
         ~User();
         string get_username();
         bool check_password(const string& password_);
+        void charge_wallet(double amount);
+        void pay(double amount);
 
     private:
         string username;
         string password;
+        double wallet;
+        bool has_money(double amount);
 };
 
 #endif

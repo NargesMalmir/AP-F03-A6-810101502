@@ -21,6 +21,7 @@ class System
     void signup(const string& username, const string&password);
     void login(const string& username, const string& password);
     void logout();
+    void wallet(double amount);
     void get_restaurants();
     void get_districts();
 
