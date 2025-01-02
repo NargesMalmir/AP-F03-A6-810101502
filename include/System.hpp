@@ -24,6 +24,7 @@ class System
     void wallet(double amount);
     void get_restaurants();
     void get_districts();
+    void show_wallet();
 
     private:
     int num_of_users;

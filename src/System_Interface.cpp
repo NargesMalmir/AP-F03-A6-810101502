@@ -242,3 +242,10 @@ void System_Interface :: wallet()
     system -> wallet(amount);
     print_successful_message();
 }
+
+void System_Interface :: show_budget()
+{
+     if(!cmnd_dlmtr_check())
+        throw Bad_request();
+    system->show_wallet();
+}

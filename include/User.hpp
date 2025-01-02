@@ -3,6 +3,8 @@
 
 #include "Exceptions.hpp"
 #include <string>
+#include <iostream>
+
 using namespace std;
 
 class User
@@ -14,6 +16,8 @@ class User
         bool check_password(const string& password_);
         void charge_wallet(double amount);
         void pay(double amount);
+        void print_wallet();
+       
 
     private:
         string username;

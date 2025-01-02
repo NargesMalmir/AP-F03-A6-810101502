@@ -4,6 +4,7 @@ User::User(string username_, string password_)
 {
     username = username_;
     password = password_;
+    wallet = 0.0;
 }
 User::~User(){};
 
@@ -30,6 +31,10 @@ bool User::has_money (double amount)
     return false;
 }
 
+void User:: print_wallet()
+{
+    cout << wallet <<endl;
+}
 void User::pay (double amount)
 {
     if(has_money(amount))
