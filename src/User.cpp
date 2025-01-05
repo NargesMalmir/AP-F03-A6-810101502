@@ -31,10 +31,6 @@ bool User::has_money (double amount)
     return false;
 }
 
-void User:: print_wallet()
-{
-    cout << wallet <<endl;
-}
 void User::pay (double amount)
 {
     if(has_money(amount))

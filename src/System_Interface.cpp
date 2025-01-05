@@ -1,4 +1,4 @@
-#include <System_Interface.hpp>
+/*#include <System_Interface.hpp>
 
 System_Interface::~System_Interface()
 {
@@ -249,3 +249,4 @@ void System_Interface :: show_budget()
         throw Bad_request();
     system->show_wallet();
 }
+*/

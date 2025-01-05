@@ -129,7 +129,7 @@ void System::show_wallet()
 {
     if(logged_in_user == nullptr)
         throw Permission_denied();
-    logged_in_user -> print_wallet();
+    logged_in_user -> get_wallet();
 }
 
 void System::get_restaurants()

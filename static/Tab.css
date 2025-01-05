@@ -1,0 +1,59 @@
+* {box-sizing: border-box}
+body {font-family: "Lato", sans-serif;}
+
+/* Style the tab */
+.tab {
+  float: left;
+  border: 2px solid rgb(205, 204, 218);
+  background-color: #a778b1;
+  width: 30%;
+  border-radius: 30px;
+  top :10px;
+}
+
+/* Style the buttons inside the tab */
+.tab button {
+  display: block;
+  background-color: inherit;
+  color: black;
+  padding: 22px 16px;
+  width: 100%;
+  height: 100px;
+  border:rgb(40, 0, 78);
+  border-radius: 30px;
+  outline:rgb(104, 120, 150);
+  text-align: left;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+  background-color: rgb(146, 121, 160);
+}
+
+/* Create an active/current "tab button" class */
+.tab button.active {
+  background-color: rgb(221, 164, 221);
+}
+
+/* Style the tab content */
+.tabcontent {
+  position: sticky;
+  top: 100px;
+  float: left;
+  border:none;
+  width: 60%;
+  border-left: none;
+  display: none;
+ text-align:center;
+ text-transform: capitalize;
+
+}
+
+/* Clear floats after the tab */
+.clearfix::after {
+  content: "";
+  clear: both;
+  display: table;
+}

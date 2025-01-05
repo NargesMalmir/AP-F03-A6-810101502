@@ -1,4 +1,4 @@
-#ifndef _System_Interface_INTERFACE_HPP_
+/*#ifndef _System_Interface_INTERFACE_HPP_
 #define _System_Interface_INTERFACE_HPP_
 
 #include <System.hpp>
@@ -78,4 +78,4 @@ private:
 
     
 };
-#endif
+#endif*/

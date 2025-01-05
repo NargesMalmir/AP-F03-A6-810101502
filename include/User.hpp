@@ -16,7 +16,7 @@ class User
         bool check_password(const string& password_);
         void charge_wallet(double amount);
         void pay(double amount);
-        void print_wallet();
+        inline double get_wallet(){return wallet;}
        
 
     private:

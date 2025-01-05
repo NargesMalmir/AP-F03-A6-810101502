@@ -1,4 +1,4 @@
-#ifndef _DISCOUNT_HPP_
+/*#ifndef _DISCOUNT_HPP_
 #define _DISCOUNT_HPP_
 
 #include <iostream>
@@ -63,3 +63,4 @@ private:
 };
 
 #endif
+*/

@@ -1,4 +1,4 @@
-#include "Discount.hpp"
+/*#include "Discount.hpp"
 #include <sstream>
 
 Discount::Discount(const vector<string>& info) : type(""), value(0.0) {}
@@ -21,7 +21,7 @@ Total_Discount::Total_Discount(const vector<string>& info, const vector<string>&
 }
 
 void Total_Discount::parse_discount_info(const string& discount_str) {
-    // Remove square brackets
+
     string cleaned_str = discount_str.substr(1, discount_str.length() - 2);
    
     stringstream ss(cleaned_str);
@@ -85,7 +85,7 @@ Food_Discount::Food_Discount(const vector<string>& info, const vector<string>& g
 }
 
 void Food_Discount::parse_discount_info(const string& discount_str) {
-    // Remove square brackets
+
     string cleaned_str = discount_str.substr(1, discount_str.length() - 2);
    
     stringstream ss(cleaned_str);
@@ -108,8 +108,8 @@ void Food_Discount::parse_discount_info(const string& discount_str) {
 }
 
 double Food_Discount::calculate_discount(double original_price) const {
-    // Note: This method would need the specific food item to calculate its discount
-    // For now, returning 0 as we can't determine which food item without additional info
+    
     return 0.0;
 }
+*/
 	
