@@ -149,3 +149,142 @@ Response* ChargeWallet_Handler::callback(Request* req) {
 		return res;
     }
 }
+
+Response* ShowMSG_Success_HomePage_Handler::callback(Request* req) {
+    if (!system.is_logged_in()) {
+        Response* res = Response::redirect("/403");
+        return res;
+    }
+	Response* res = new Response;
+	res->setHeader("Content-Type", "text/html");
+	string username = system.get_logged_in_user()->get_username();
+	string html;
+	string head;
+	string body;
+
+    head = "<head>";
+	head += "<title>UTRAVEL &#9992</title>";
+	head += "<meta charset=\"UTF-8\">";
+	head += "<link rel=\"stylesheet\" href=\"/common.css\">";
+    head += "<link rel=\"stylesheet\" href=\"/home.css\">";
+	head += "</head>";
+
+    body = "<body>";
+    body += "<div class=\"navbar\">";
+    body += "<a class=\"active\" href=\"/home\">Home</a>";
+    body += "<a href=\"/tickets\">Tickets: </a>";
+    body += "<a href=\"/flights\">Fligths: </a>";
+    body += "<a href=\"/logout\">LOG OUT</a>";
+    body += "</div>";
+
+    body += "<div class=\"good_message\">";
+    body += "<p>DONE!</p>";
+    body += "</div>";
+
+    body += "<div class=\"profile\">";
+    body += "<h1>";
+    body += "username: " + username + "</h1>";
+    body += "<h2>";
+    stringstream wallet_s;
+    wallet_s << fixed << setprecision(2) << system.get_logged_in_user()->get_wallet();
+    string wallet = wallet_s.str();
+    body += "wallet: " + wallet + "</h2>";
+    body += "</div>";
+    body += "<form action=\"wallet\" , method=\"post\">";
+    body += "<div class=\"container\">";
+    body += "<label for=\"amount\"><b>amount : </b></label>";
+    body += "<input type=\"amount\" placeholder=\"amount ?\" name=\"amount\" required>";
+    body += "<button type=\"submit\" >charge</button>";
+    body += "</div>";
+    body += "</form>";
+    ;
+    
+    body += "</body>";
+
+    html = "<!DOCTYPE html>";
+    html += "<html lang=\"en\">" + head + body + "</html>";
+	res->setBody(html);
+	return res;
+}
+
+Response* ShowMSG_Erorr_HomePage_Handler::callback(Request* req) {
+    if (!system.is_logged_in()) {
+        Response* res = Response::redirect("/403");
+        return res;
+    }
+	Response* res = new Response;
+	res->setHeader("Content-Type", "text/html");
+	string username = system.get_logged_in_user()->get_username();
+	string html;
+	string head;
+	string body;
+
+    head = "<head>";
+	head += "<title>UTRAVEL &#9992</title>";
+	head += "<meta charset=\"UTF-8\">";
+	head += "<link rel=\"stylesheet\" href=\"/common.css\">";
+    head += "<link rel=\"stylesheet\" href=\"/home.css\">";
+	head += "</head>";
+
+    body = "<body>";
+    body += "<div class=\"navbar\">";
+    body += "<a class=\"active\" href=\"/home\">Home</a>";
+    body += "<a href=\"/tickets\">Tickets: </a>";
+    body += "<a href=\"/flights\">Fligths: </a>";
+    body += "<a href=\"/logout\">LOG OUT</a>";
+    body += "</div>";
+
+    body += "<div class=\"bad_message\">";
+    body += "<p>Bad Request!</p>";
+    body += "</div>";
+
+    body += "<div class=\"profile\">";
+    body += "<h1>";
+    body += "username: " + username + "</h1>";
+    body += "<h2>";
+    stringstream wallet_s;
+    wallet_s << fixed << setprecision(2) << system.get_logged_in_user()->get_wallet();
+    string wallet = wallet_s.str();
+    body += "wallet: " + wallet + "</h2>";
+    body += "</div>";
+
+    body += "<form action=\"wallet\" , method=\"post\">";
+    body += "<div class=\"container\">";
+    body += "<label for=\"amount\"><b>amount : </b></label>";
+    body += "<input type=\"amount\" placeholder=\"amount ?\" name=\"amount\" required>";
+    body += "<button type=\"submit\" >charge</button>";
+    body += "</div>";
+    body += "</form>";
+
+    body += "<form action=\"fromTo_filter\" , method=\"post\" , class =\"filter\">";
+    body += "<div class=\"container\">";
+    body += "<label for=\"origin\"><b>origin : </b></label>";
+    body += "<input type=\"filter\" placeholder=\"origin\" name=\"origin\" required>";
+    body += "<label for=\"destination\"><b>destination : </b></label>";
+    body += "<input type=\"filter\" placeholder=\"destination\" name=\"destination\" required>";
+    body += "<button type=\"submit\" >add filter</button>";
+    body += "</div>";
+    body += "</form>";
+
+    body += "<form action=\"airline_filter\" , method=\"post\" , class =\"filter\">";
+    body += "<div class=\"container\">";
+    body += "<label for=\"airline\"><b>airline : </b></label>";
+    body += "<input type=\"filter\" placeholder=\"airline\" name=\"airline\" required>";
+    body += "<button type=\"submit\" >add filter</button>";
+    body += "</div>";
+    body += "</form>";
+
+ 
+
+    
+    body += "<form action=\"del_filters\" method=\"post\" class=\"filter\">";
+    body += "<button type=\"submit\" >delete filters?</button>";
+    body += "</form>";
+
+    body += "</body>";
+
+    html = "<!DOCTYPE html>";
+    html += "<html lang=\"en\">" + head + body + "</html>";
+	res->setBody(html);
+	return res;
+}
