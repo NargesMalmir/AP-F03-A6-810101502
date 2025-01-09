@@ -3,7 +3,7 @@ BUILD_DIR = build
 SRC_DIR = src
 INCLUDE_DIR = include
 CFLAG = -std=c++11 -Wall -I$(INCLUDE_DIR) -g
-EXECUTABLE_FILE = utaste.out
+EXECUTABLE_FILE = UTaste
 
 all: $(BUILD_DIR) $(EXECUTABLE_FILE)
 

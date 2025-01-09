@@ -11,7 +11,7 @@ struct comp {
 };
 
 typedef std::map<std::string, std::string, comp>
-    cimap; // Case-Insensitive <string, string> map
+    cimap; 
 
 std::string readFile(const char *filename);
 std::string readFile(std::string filename);

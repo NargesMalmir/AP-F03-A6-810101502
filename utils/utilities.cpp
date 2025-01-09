@@ -68,18 +68,16 @@ string urlEncode(string const &str) {
   encode_buf[0] = '%';
   result.reserve(str.size());
 
-  // character selection for this algorithm is based on the following url:
-  // http://www.blooberry.com/indexdot/html/topics/urlencoding.htm
+
 
   for (size_t pos = 0; pos < str.size(); ++pos) {
     switch (str[pos]) {
     default:
       if (str[pos] >= 32 && str[pos] < 127) {
-        // character does not need to be escaped
         result += str[pos];
         break;
       }
-      // else pass through to next case
+    
     case '$':
     case '&':
     case '+':
@@ -104,7 +102,7 @@ string urlEncode(string const &str) {
     case '[':
     case ']':
     case '`':
-      // the character needs to be encoded
+    
       sprintf(encode_buf + 1, "%02X", str[pos]);
       result += encode_buf;
       break;
@@ -121,23 +119,23 @@ string urlDecode(string const &str) {
   for (size_t pos = 0; pos < str.size(); ++pos) {
     switch (str[pos]) {
     case '+':
-      // convert to space character
+     
       result += ' ';
       break;
     case '%':
-      // decode hexidecimal value
+    
       if (pos + 2 < str.size()) {
         decode_buf[0] = str[++pos];
         decode_buf[1] = str[++pos];
         decode_buf[2] = '\0';
         result += static_cast<char>(strtol(decode_buf, nullptr, 16));
       } else {
-        // recover from error by not decoding character
+        
         result += '%';
       }
       break;
     default:
-      // character does not need to be escaped
+ 
       result += str[pos];
     }
   }
@@ -165,7 +163,7 @@ void replaceAll(std::string &str, const std::string &from,
   size_t start_pos = 0;
   while ((start_pos = str.find(from, start_pos)) != std::string::npos) {
     str.replace(start_pos, from.length(), to);
-    start_pos += to.length(); // In case 'to' contains 'from', like replacing
-                              // 'x' with 'yx'
+    start_pos += to.length();
+                              
   }
 }

@@ -30,7 +30,7 @@ Response* HomePage_Handler::callback(Request* req) {
 	string body;
 
     head = "<head>";
-	head += "<title>UTRAVEL &#9992</title>";
+	head += "<title>UTASTE &#x1F37D</title>";
 	head += "<meta charset=\"UTF-8\">";
 	head += "<link rel=\"stylesheet\" href=\"/common.css\">";
     head += "<link rel=\"stylesheet\" href=\"/home.css\">";
@@ -39,8 +39,8 @@ Response* HomePage_Handler::callback(Request* req) {
     body = "<body>";
     body += "<div class=\"navbar\">";
     body += "<a class=\"active\" href=\"/home\">Home</a>";
-    body += "<a href=\"/tickets\">Tickets: </a>";
-    body += "<a href=\"/flights\">Fligths: </a>";
+    body += "<a href=\"/Restaurants\">Restaurants: </a>";
+    body += "<a href=\"/Reserves\">Reserves: </a>";
     body += "<a href=\"/logout\">LOG OUT</a>";
     body += "</div>";
 
@@ -92,7 +92,7 @@ Response* Login_Handler::callback(Request* req) {
     system.login(username, password);
     cout << "username: " << username << ",\tpassword: " << password << endl;
     Response* res = Response::redirect("/home");
-    res->setSessionId(username);//sds'lpsd
+    res->setSessionId(username);
     return res;
     
     } catch (Bad_request& e) {
@@ -163,7 +163,7 @@ Response* ShowMSG_Success_HomePage_Handler::callback(Request* req) {
 	string body;
 
     head = "<head>";
-	head += "<title>UTRAVEL &#9992</title>";
+	head += "<title>UTASTE &#x1F37D</title>";
 	head += "<meta charset=\"UTF-8\">";
 	head += "<link rel=\"stylesheet\" href=\"/common.css\">";
     head += "<link rel=\"stylesheet\" href=\"/home.css\">";
@@ -172,8 +172,8 @@ Response* ShowMSG_Success_HomePage_Handler::callback(Request* req) {
     body = "<body>";
     body += "<div class=\"navbar\">";
     body += "<a class=\"active\" href=\"/home\">Home</a>";
-    body += "<a href=\"/tickets\">Tickets: </a>";
-    body += "<a href=\"/flights\">Fligths: </a>";
+    body += "<a href=\"/Restaurants\">Restaurants: </a>";
+    body += "<a href=\"/Reserves\">Reserves: </a>";
     body += "<a href=\"/logout\">LOG OUT</a>";
     body += "</div>";
 
@@ -220,7 +220,7 @@ Response* ShowMSG_Erorr_HomePage_Handler::callback(Request* req) {
 	string body;
 
     head = "<head>";
-	head += "<title>UTRAVEL &#9992</title>";
+	head += "<title>UTASTE &#x1F37D</title>";
 	head += "<meta charset=\"UTF-8\">";
 	head += "<link rel=\"stylesheet\" href=\"/common.css\">";
     head += "<link rel=\"stylesheet\" href=\"/home.css\">";
@@ -229,8 +229,8 @@ Response* ShowMSG_Erorr_HomePage_Handler::callback(Request* req) {
     body = "<body>";
     body += "<div class=\"navbar\">";
     body += "<a class=\"active\" href=\"/home\">Home</a>";
-    body += "<a href=\"/tickets\">Tickets: </a>";
-    body += "<a href=\"/flights\">Fligths: </a>";
+    body += "<a href=\"/Restaurants\">Restaurants: </a>";
+    body += "<a href=\"/Reserves\">Reserves: </a>";
     body += "<a href=\"/logout\">LOG OUT</a>";
     body += "</div>";
 
@@ -254,31 +254,6 @@ Response* ShowMSG_Erorr_HomePage_Handler::callback(Request* req) {
     body += "<input type=\"amount\" placeholder=\"amount ?\" name=\"amount\" required>";
     body += "<button type=\"submit\" >charge</button>";
     body += "</div>";
-    body += "</form>";
-
-    body += "<form action=\"fromTo_filter\" , method=\"post\" , class =\"filter\">";
-    body += "<div class=\"container\">";
-    body += "<label for=\"origin\"><b>origin : </b></label>";
-    body += "<input type=\"filter\" placeholder=\"origin\" name=\"origin\" required>";
-    body += "<label for=\"destination\"><b>destination : </b></label>";
-    body += "<input type=\"filter\" placeholder=\"destination\" name=\"destination\" required>";
-    body += "<button type=\"submit\" >add filter</button>";
-    body += "</div>";
-    body += "</form>";
-
-    body += "<form action=\"airline_filter\" , method=\"post\" , class =\"filter\">";
-    body += "<div class=\"container\">";
-    body += "<label for=\"airline\"><b>airline : </b></label>";
-    body += "<input type=\"filter\" placeholder=\"airline\" name=\"airline\" required>";
-    body += "<button type=\"submit\" >add filter</button>";
-    body += "</div>";
-    body += "</form>";
-
- 
-
-    
-    body += "<form action=\"del_filters\" method=\"post\" class=\"filter\">";
-    body += "<button type=\"submit\" >delete filters?</button>";
     body += "</form>";
 
     body += "</body>";
