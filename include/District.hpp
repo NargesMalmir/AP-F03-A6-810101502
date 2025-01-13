@@ -27,7 +27,7 @@ public:
 
 private:
     string name;
-    vector<string> neighbors;  // Changed to vector
+    vector<string> neighbors;
 
     int find_index_int_guide_D(const vector<string>& header, string col_name);
     void parse_neighbors(const string& neighbors_str);
