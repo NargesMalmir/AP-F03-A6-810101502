@@ -8,22 +8,26 @@
 
 using namespace std;
 
-char easyToLowerCase(char in) {
+char easyToLowerCase(char in) 
+{
   if (in <= 'Z' && in >= 'A')
     return in - ('Z' - 'z');
   return in;
 }
 
-string toLowerCase(string s) {
+string toLowerCase(string s) 
+{
   transform(s.begin(), s.end(), s.begin(), easyToLowerCase);
   return s;
 }
 
-bool comp::operator()(const string &lhs, const string &rhs) const {
+bool comp::operator()(const string &lhs, const string &rhs) const 
+{
   return toLowerCase(lhs) < toLowerCase(rhs);
 }
 
-string readFile(const char *filename) {
+string readFile(const char *filename) 
+{
   string s = "";
   char buffer[BUFFER_SIZE];
   ifstream infile(filename);
@@ -42,7 +46,8 @@ string readFile(const char *filename) {
 
 string readFile(string filename) { return readFile(filename.c_str()); }
 
-vector<string> split(string s, string delimiter, bool trim) {
+vector<string> split(string s, string delimiter, bool trim) 
+{
   vector<string> tokens;
   if (trim)
     s.erase(remove(s.begin(), s.end(), ' '), s.end());
@@ -57,12 +62,14 @@ vector<string> split(string s, string delimiter, bool trim) {
   return tokens;
 }
 
-void printVector(vector<string> v) {
+void printVector(vector<string> v) 
+{
   for (string s : v)
     cout << s << endl;
 }
 
-string urlEncode(string const &str) {
+string urlEncode(string const &str) 
+{
   char encode_buf[4];
   string result;
   encode_buf[0] = '%';
@@ -73,7 +80,8 @@ string urlEncode(string const &str) {
   for (size_t pos = 0; pos < str.size(); ++pos) {
     switch (str[pos]) {
     default:
-      if (str[pos] >= 32 && str[pos] < 127) {
+      if (str[pos] >= 32 && str[pos] < 127) 
+      {
         result += str[pos];
         break;
       }
@@ -111,7 +119,8 @@ string urlEncode(string const &str) {
   return result;
 }
 
-string urlDecode(string const &str) {
+string urlDecode(string const &str) 
+{
   char decode_buf[3];
   string result;
   result.reserve(str.size());
@@ -142,12 +151,14 @@ string urlDecode(string const &str) {
   return result;
 }
 
-string getExtension(string filePath) {
+string getExtension(string filePath) 
+{
   size_t pos = filePath.find_last_of(".");
   return filePath.substr(pos != string::npos ? pos + 1 : filePath.size());
 }
 
-vector<string> tokenize(const string &cnt, string delimiter) {
+vector<string> tokenize(const string &cnt, string delimiter) 
+{
   vector<string> res;
   istringstream is(cnt);
   string part;
@@ -156,8 +167,8 @@ vector<string> tokenize(const string &cnt, string delimiter) {
   return res;
 }
 
-void replaceAll(std::string &str, const std::string &from,
-                const std::string &to) {
+void replaceAll(std::string &str, const std::string &from,const std::string &to) 
+{
   if (from.empty())
     return;
   size_t start_pos = 0;

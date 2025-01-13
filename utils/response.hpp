@@ -6,7 +6,8 @@
 
 const std::string SERVER_NAME = "AP HTTP Server";
 
-class Response {
+class Response 
+{
 public:
   Response(int code = 200);
   std::string print(int &);

@@ -8,11 +8,13 @@
 
 using namespace std;
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) 
+{
   srand(time(NULL));
   
   try {
-    if (argc < 3) {
+    if (argc < 3) 
+    {
       cerr << "no flight file!"<< endl;
       exit(EXIT_FAILURE);
     }
@@ -48,10 +50,12 @@ int main(int argc, char *argv[]) {
     
     server.run();
   }
-  catch (Server::Exception& e) {
+  catch (Server::Exception& e) 
+  {
     cerr << e.getMessage() << endl;
   }
-  catch (...) {
+  catch (...) 
+  {
     Response::redirect("/");
   }
 }

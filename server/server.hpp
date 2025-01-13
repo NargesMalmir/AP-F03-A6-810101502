@@ -8,13 +8,15 @@
 #include <string>
 #include <vector>
 
-class RequestHandler {
+class RequestHandler 
+{
 public:
   virtual ~RequestHandler();
   virtual Response *callback(Request *req) = 0;
 };
 
-class ShowFile : public RequestHandler {
+class ShowFile : public RequestHandler 
+{
   std::string filePath;
   std::string fileType;
 
@@ -23,19 +25,22 @@ public:
   Response *callback(Request *req);
 };
 
-class ShowPage : public ShowFile {
+class ShowPage : public ShowFile 
+{
 
 public:
   ShowPage(std::string _filePath);
 };
 
-class ShowImage : public ShowFile {
+class ShowImage : public ShowFile 
+{
 
 public:
   ShowImage(std::string _filePath);
 };
 
-class Server {
+class Server 
+{
 public:
   Server(int port = 5000);
   ~Server();

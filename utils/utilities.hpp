@@ -6,7 +6,8 @@
 
 #define BUFFER_SIZE 4145152
 
-struct comp {
+struct comp 
+{
   bool operator()(const std::string &lhs, const std::string &rhs) const;
 };
 

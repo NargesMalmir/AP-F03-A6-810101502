@@ -7,7 +7,8 @@
 
 class RequestHandler;
 
-class Route {
+class Route 
+{
 private:
   Method method;
   std::string path;

@@ -5,7 +5,8 @@
 
 using namespace std;
 
-map<int, string> getHttpPhrases() {
+map<int, string> getHttpPhrases() 
+{
   map<int, string> httpPhrase;
   httpPhrase[200] = "OK";
   httpPhrase[303] = "See Other";
@@ -15,7 +16,8 @@ map<int, string> getHttpPhrases() {
 
 map<int, string> httpPhrase = getHttpPhrases();
 
-Response::Response(int code) {
+Response::Response(int code) 
+{
   this->code = code;
   this->phrase = httpPhrase[code];
   this->headers["Content-Type"] = "text/plain";
@@ -25,14 +27,16 @@ int Response::getStatusCode() { return code; }
 
 string Response::getStatusPhrase() { return phrase; }
 
-void Response::setStatus(int _code, string _phrase) {
+void Response::setStatus(int _code, string _phrase) 
+{
   phrase = _phrase;
   code = _code;
 }
 
 void Response::setStatus(int _code) { setStatus(_code, httpPhrase[_code]); }
 
-string Response::print(int &size) {
+string Response::print(int &size) 
+{
   string header = "";
   header += "HTTP/1.0 " + to_string(code) + " " + phrase + "\r\n";
   header += "Server: " + SERVER_NAME + " \r\n";
@@ -44,7 +48,8 @@ string Response::print(int &size) {
   return header + body;
 }
 
-void Response::log(bool showBody) {
+void Response::log(bool showBody) 
+{
   const string NC = "\033[0;39m";
   const string K = "\033[1m";
   const string H = "\033[34;1m";
@@ -70,11 +75,13 @@ void Response::setBody(string _body) { body = _body; }
 
 string Response::getHeader(string name) { return ""; }
 
-void Response::setSessionId(string sessionId) {
+void Response::setSessionId(string sessionId) 
+{
   setHeader("set-cookie", "sessionId=" + sessionId + ";");
 }
 
-Response *Response::redirect(string url) {
+Response *Response::redirect(string url) 
+{
   Response *res = new Response(303);
   res->setHeader("Location", url);
   return res;

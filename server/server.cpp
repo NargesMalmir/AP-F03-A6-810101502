@@ -18,7 +18,8 @@
 
 using namespace std;
 
-class NotFoundHandler : public RequestHandler {
+class NotFoundHandler : public RequestHandler 
+{
   string notFoundErrPage;
 
 public:
@@ -34,7 +35,8 @@ public:
   }
 };
 
-class ServerErrorHandler {
+class ServerErrorHandler 
+{
 public:
   static Response *callback(string msg) {
     Response *res = new Response(500);
@@ -44,7 +46,9 @@ public:
   }
 };
 
-void split(string str, string separator, int max, vector<string> &results) {
+void split(string str, string separator, int max, vector<string> &results) 
+{
+
   int i = 0;
   size_t found = str.find_first_of(separator);
 
@@ -61,7 +65,8 @@ void split(string str, string separator, int max, vector<string> &results) {
     results.push_back(str);
 }
 
-Request *parseRawReq(char *headersRaw, size_t length) {
+Request *parseRawReq(char *headersRaw, size_t length) 
+{
   Request *req;
   string boundary;
   string lastFieldKey;
@@ -204,7 +209,8 @@ Request *parseRawReq(char *headersRaw, size_t length) {
   return req;
 }
 
-Server::Server(int _port) : port(_port) {
+Server::Server(int _port) : port(_port) 
+{
   notFoundHandler = new NotFoundHandler();
 
   sc = socket(AF_INET, SOCK_STREAM, 0);
@@ -222,19 +228,22 @@ Server::Server(int _port) : port(_port) {
   }
 }
 
-void Server::get(string path, RequestHandler *handler) {
+void Server::get(string path, RequestHandler *handler) 
+{
   Route *route = new Route(GET, path);
   route->setHandler(handler);
   routes.push_back(route);
 }
 
-void Server::post(string path, RequestHandler *handler) {
+void Server::post(string path, RequestHandler *handler) 
+{
   Route *route = new Route(POST, path);
   route->setHandler(handler);
   routes.push_back(route);
 }
 
-void Server::run() {
+void Server::run() 
+{
   ::listen(sc, 10);
 
   struct sockaddr_in cli_addr;
@@ -293,7 +302,8 @@ void Server::run() {
   }
 }
 
-Server::~Server() {
+Server::~Server() 
+{
   if (sc >= 0)
     ::close(sc);
   delete notFoundHandler;
@@ -305,12 +315,14 @@ Server::Exception::Exception(const string msg) { message = msg; }
 
 string Server::Exception::getMessage() { return message; }
 
-ShowFile::ShowFile(string _filePath, string _fileType) {
+ShowFile::ShowFile(string _filePath, string _fileType) 
+{
   filePath = _filePath;
   fileType = _fileType;
 }
 
-Response *ShowFile::callback(Request *req) {
+Response *ShowFile::callback(Request *req) 
+{
   Response *res = new Response;
   res->setHeader("Content-Type", fileType);
   res->setBody(readFile(filePath.c_str()));
@@ -323,7 +335,8 @@ ShowPage::ShowPage(string filePath)
 ShowImage::ShowImage(string filePath)
     : ShowFile(filePath, "image/" + getExtension(filePath)) {}
 
-void Server::setNotFoundErrPage(std::string notFoundErrPage) {
+void Server::setNotFoundErrPage(std::string notFoundErrPage) 
+{
   delete notFoundHandler;
   notFoundHandler = new NotFoundHandler(notFoundErrPage);
 }
